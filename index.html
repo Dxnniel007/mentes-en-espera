@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MENTES EN ESPERA</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background-image:url("fondo.jpg");
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+color:white;
+}
+
+.overlay{
+background:rgba(0,0,0,0.65);
+min-height:100vh;
+}
+
+header{
+text-align:center;
+padding:40px;
+}
+
+header h1{
+font-size:45px;
+}
+
+header h2{
+font-weight:normal;
+margin-top:10px;
+}
+
+nav{
+display:flex;
+justify-content:center;
+gap:15px;
+flex-wrap:wrap;
+margin-bottom:30px;
+}
+
+nav button{
+padding:12px 18px;
+border:none;
+border-radius:25px;
+background:#2c7be5;
+color:white;
+font-size:15px;
+cursor:pointer;
+transition:0.3s;
+}
+
+nav button:hover{
+background:#1a5ec8;
+transform:scale(1.05);
+}
+
+.container{
+width:85%;
+margin:auto;
+}
+
+.card{
+background:rgba(255,255,255,0.95);
+color:black;
+padding:30px;
+margin:20px auto;
+border-radius:15px;
+box-shadow:0px 5px 15px rgba(0,0,0,0.4);
+display:none;
+}
+
+ul{
+margin-top:15px;
+line-height:1.7;
+}
+
+select{
+padding:10px;
+margin-top:10px;
+}
+
+#respuesta{
+margin-top:20px;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="overlay">
+
+<header>
+
+<h1>MENTES EN ESPERA</h1>
+<h2>Consecuencia de salud mental en los adolescentes</h2>
+
+</header>
+
+<nav>
+
+<button onclick="mostrar('tips')">Tips para prevención</button>
+<button onclick="mostrar('recursos')">Recursos</button>
+<button onclick="mostrar('test')">Test emocional</button>
+
+</nav>
+
+<div class="container">
+
+<!-- PRESENTACION (se muestra al iniciar) -->
+
+<div id="presentacion" class="card">
+
+<h2>Presentación del Proyecto</h2>
+
+<br>
+
+<p><strong>Integrantes</strong></p>
+
+<p>
+Paola Andrea Vega Ortiz<br>
+Alejandro Grisales López<br>
+Sara Lucía Carmona Agudelo<br>
+Jerson Martínez
+</p>
+
+<br>
+
+<p><strong>Institución</strong></p>
+
+<p>
+Fundación Universitaria del Área Andina
+</p>
+
+<p>
+Facultad de Ciencias Administrativas, Económicas y Políticas
+</p>
+
+<br>
+
+<p><strong>Fecha</strong></p>
+
+<p>
+16 de febrero de 2026
+</p>
+
+</div>
+
+<!-- TIPS PREVENCION -->
+
+<div id="tips" class="card">
+
+<h2>Tips para la prevención del suicidio en adolescentes</h2>
+
+<ul>
+
+<li>Hablar abiertamente sobre las emociones y los problemas.</li>
+
+<li>Escuchar a los adolescentes sin juzgar sus sentimientos.</li>
+
+<li>Fomentar relaciones de apoyo con familia y amigos.</li>
+
+<li>Promover actividades saludables como el deporte o el arte.</li>
+
+<li>Buscar ayuda profesional cuando se detecten señales de alerta.</li>
+
+<li>Evitar el aislamiento social y fortalecer la comunicación.</li>
+
+<li>Recordar que pedir ayuda es un acto de valentía.</li>
+
+</ul>
+
+</div>
+
+<!-- RECURSOS -->
+
+<div id="recursos" class="card">
+
+<h2>Recursos de bienestar</h2>
+
+<p>
+Hablar sobre nuestras emociones es importante para cuidar nuestra salud mental.
+</p>
+
+<ul>
+
+<li>Practicar ejercicios de respiración.</li>
+
+<li>Hablar con alguien de confianza.</li>
+
+<li>Realizar actividades que generen tranquilidad.</li>
+
+<li>Buscar apoyo profesional si es necesario.</li>
+
+</ul>
+
+</div>
+
+<!-- TEST -->
+
+<div id="test" class="card">
+
+<h2>¿Cómo te has sentido últimamente?</h2>
+
+<br>
+
+<select id="estado">
+
+<option value="">Selecciona una opción</option>
+
+<option value="bien">Tranquilo</option>
+
+<option value="ansioso">Ansioso</option>
+
+<option value="triste">Muy triste</option>
+
+<option value="cansado">Sin energía</option>
+
+</select>
+
+<br><br>
+
+<button onclick="resultado()">Ver resultado</button>
+
+<p id="respuesta"></p>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function mostrar(seccion){
+
+document.getElementById("presentacion").style.display="none";
+document.getElementById("tips").style.display="none";
+document.getElementById("recursos").style.display="none";
+document.getElementById("test").style.display="none";
+
+document.getElementById(seccion).style.display="block";
+
+}
+
+window.onload=function(){
+
+document.getElementById("presentacion").style.display="block";
+
+}
+
+function resultado(){
+
+let estado=document.getElementById("estado").value;
+let texto="";
+
+if(estado=="bien"){
+texto="Es positivo mantener hábitos saludables y seguir cuidando tu bienestar emocional.";
+}
+
+else if(estado=="ansioso"){
+texto="Podrías intentar ejercicios de respiración o hablar con alguien de confianza.";
+}
+
+else if(estado=="triste"){
+texto="Buscar apoyo emocional puede ayudarte a sentirte mejor.";
+}
+
+else if(estado=="cansado"){
+texto="Descansar y expresar tus emociones puede mejorar tu bienestar.";
+}
+
+else{
+texto="Selecciona una opción para ver recomendaciones.";
+}
+
+document.getElementById("respuesta").innerText=texto;
+
+}
+
+</script>
+
+</body>
+
+</html>
