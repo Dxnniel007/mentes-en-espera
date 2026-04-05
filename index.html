@@ -33,14 +33,8 @@ text-align:center;
 padding:40px;
 }
 
-header h1{
-font-size:45px;
-}
-
-header h2{
-font-weight:normal;
-margin-top:10px;
-}
+header h1{font-size:45px;}
+header h2{font-weight:normal;margin-top:10px;}
 
 nav{
 display:flex;
@@ -66,10 +60,7 @@ background:#1a5ec8;
 transform:scale(1.05);
 }
 
-.container{
-width:85%;
-margin:auto;
-}
+.container{width:85%;margin:auto;}
 
 .card{
 background:rgba(255,255,255,0.95);
@@ -81,23 +72,11 @@ box-shadow:0px 5px 15px rgba(0,0,0,0.4);
 display:none;
 }
 
-ul{
-margin-top:15px;
-line-height:1.7;
-}
-
-select{
-padding:10px;
-margin-top:10px;
-}
-
-#respuesta{
-margin-top:20px;
-font-weight:bold;
-}
+ul{margin-top:15px;line-height:1.7;}
+select{padding:10px;margin-top:10px;}
+#respuesta{margin-top:20px;font-weight:bold;}
 
 </style>
-
 </head>
 
 <body>
@@ -105,195 +84,166 @@ font-weight:bold;
 <div class="overlay">
 
 <header>
-
 <h1>MENTES EN ESPERA</h1>
 <h2>Consecuencia de salud mental en los adolescentes</h2>
-
 </header>
 
 <nav>
-
 <button onclick="mostrar('tips')">Tips para prevención</button>
 <button onclick="mostrar('recursos')">Recursos</button>
 <button onclick="mostrar('test')">Test emocional</button>
-
+<button onclick="mostrar('chatIA')">Asistente IA</button>
 </nav>
 
 <div class="container">
 
-<!-- PRESENTACION (se muestra al iniciar) -->
-
 <div id="presentacion" class="card">
-
 <h2>Presentación del Proyecto</h2>
-
-<br>
-
 <p><strong>Integrantes</strong></p>
-
 <p>
 Paola Andrea Vega Ortiz<br>
 Alejandro Grisales López<br>
 Sara Lucía Carmona Agudelo<br>
 Jerson Martínez
 </p>
-
-<br>
-
 <p><strong>Institución</strong></p>
-
-<p>
-Fundación Universitaria del Área Andina
-</p>
-
-<p>
-Facultad de Ciencias Administrativas, Económicas y Políticas
-</p>
-
-<br>
-
+<p>Fundación Universitaria del Área Andina</p>
+<p>Facultad de Ciencias Administrativas, Económicas y Políticas</p>
 <p><strong>Fecha</strong></p>
-
-<p>
-16 de febrero de 2026
-</p>
-
+<p>16 de febrero de 2026</p>
 </div>
-
-<!-- TIPS PREVENCION -->
 
 <div id="tips" class="card">
-
-<h2>Tips para la prevención del suicidio en adolescentes</h2>
-
+<h2>Tips para la prevención</h2>
 <ul>
-
-<li>Hablar abiertamente sobre las emociones y los problemas.</li>
-
-<li>Escuchar a los adolescentes sin juzgar sus sentimientos.</li>
-
-<li>Fomentar relaciones de apoyo con familia y amigos.</li>
-
-<li>Promover actividades saludables como el deporte o el arte.</li>
-
-<li>Buscar ayuda profesional cuando se detecten señales de alerta.</li>
-
-<li>Evitar el aislamiento social y fortalecer la comunicación.</li>
-
-<li>Recordar que pedir ayuda es un acto de valentía.</li>
-
+<li>Hablar abiertamente sobre emociones.</li>
+<li>Escuchar sin juzgar.</li>
+<li>Fomentar relaciones de apoyo.</li>
+<li>Buscar ayuda profesional.</li>
+<li>Evitar el aislamiento.</li>
 </ul>
-
 </div>
-
-<!-- RECURSOS -->
 
 <div id="recursos" class="card">
-
 <h2>Recursos de bienestar</h2>
-
-<p>
-Hablar sobre nuestras emociones es importante para cuidar nuestra salud mental.
-</p>
-
 <ul>
-
-<li>Practicar ejercicios de respiración.</li>
-
-<li>Hablar con alguien de confianza.</li>
-
-<li>Realizar actividades que generen tranquilidad.</li>
-
-<li>Buscar apoyo profesional si es necesario.</li>
-
+<li>Ejercicios de respiración.</li>
+<li>Hablar con alguien.</li>
+<li>Actividades relajantes.</li>
+<li>Buscar apoyo profesional.</li>
 </ul>
-
 </div>
-
-<!-- TEST -->
 
 <div id="test" class="card">
-
-<h2>¿Cómo te has sentido últimamente?</h2>
-
-<br>
-
+<h2>¿Cómo te has sentido?</h2>
 <select id="estado">
-
 <option value="">Selecciona una opción</option>
-
 <option value="bien">Tranquilo</option>
-
 <option value="ansioso">Ansioso</option>
-
 <option value="triste">Muy triste</option>
-
 <option value="cansado">Sin energía</option>
-
 </select>
-
 <br><br>
-
 <button onclick="resultado()">Ver resultado</button>
-
 <p id="respuesta"></p>
+</div>
 
+<!-- IA NUEVA -->
+<div id="chatIA" class="card">
+<h2>Asistente virtual de apoyo emocional</h2>
+<p>Puedes hablar libremente. Estoy aquí para escucharte 💙</p>
+
+<div id="chatBox" style="background:#f5f5f5;height:300px;overflow-y:auto;padding:15px;border-radius:10px;color:black;margin-top:15px;">
+<p><b>IA:</b> Hola 💙 Estoy aquí para escucharte. ¿Cómo te sientes hoy?</p>
+</div>
+
+<input id="entradaIA" type="text" placeholder="Escribe aquí..." style="width:70%;padding:10px;margin-top:10px;border-radius:10px;border:none;">
+<button onclick="responderIA()" style="padding:10px;border:none;border-radius:10px;background:#2c7be5;color:white;">Enviar</button>
 </div>
 
 </div>
-
 </div>
 
 <script>
 
 function mostrar(seccion){
-
 document.getElementById("presentacion").style.display="none";
 document.getElementById("tips").style.display="none";
 document.getElementById("recursos").style.display="none";
 document.getElementById("test").style.display="none";
-
+document.getElementById("chatIA").style.display="none";
 document.getElementById(seccion).style.display="block";
-
 }
 
 window.onload=function(){
-
 document.getElementById("presentacion").style.display="block";
-
 }
 
 function resultado(){
-
 let estado=document.getElementById("estado").value;
 let texto="";
-
-if(estado=="bien"){
-texto="Es positivo mantener hábitos saludables y seguir cuidando tu bienestar emocional.";
-}
-
-else if(estado=="ansioso"){
-texto="Podrías intentar ejercicios de respiración o hablar con alguien de confianza.";
-}
-
-else if(estado=="triste"){
-texto="Buscar apoyo emocional puede ayudarte a sentirte mejor.";
-}
-
-else if(estado=="cansado"){
-texto="Descansar y expresar tus emociones puede mejorar tu bienestar.";
-}
-
-else{
-texto="Selecciona una opción para ver recomendaciones.";
-}
-
+if(estado=="bien"){texto="Es positivo mantener hábitos saludables.";}
+else if(estado=="ansioso"){texto="Prueba ejercicios de respiración.";}
+else if(estado=="triste"){texto="Buscar apoyo emocional puede ayudarte.";}
+else if(estado=="cansado"){texto="Descansar puede mejorar tu bienestar.";}
+else{texto="Selecciona una opción.";}
 document.getElementById("respuesta").innerText=texto;
-
 }
+
+/* ================= IA AVANZADA ================= */
+
+let memoriaIA={tema:"inicio",nivelTristeza:0,mensajes:0};
+
+function aleatorio(lista){return lista[Math.floor(Math.random()*lista.length)];}
+
+function responderIA(){
+let input=document.getElementById("entradaIA").value.toLowerCase();
+if(input.trim()=="") return;
+
+let chat=document.getElementById("chatBox");
+chat.innerHTML+="<p><b>Tú:</b> "+input+"</p>";
+memoriaIA.mensajes++;
+
+let empatia=["Gracias por confiar en mí 💙","Estoy aquí para escucharte.","Lo que sientes es válido.","No estás solo."];
+let preguntas=["¿Quieres contarme más?","¿Desde cuándo te sientes así?","¿Qué crees que lo causó?","¿Cómo han sido tus días?"];
+
+let respuesta="";
+
+if(input.includes("triste")||input.includes("mal")||input.includes("deprim")){
+memoriaIA.nivelTristeza++;
+respuesta=aleatorio(empatia)+" "+aleatorio(preguntas);
+}
+else if(input.includes("solo")||input.includes("nadie")){
+respuesta="Sentirse solo puede doler mucho. ¿Hay alguien con quien puedas hablar?";
+}
+else if(input.includes("familia")){
+respuesta="Los problemas familiares pueden afectar mucho. ¿Qué ha pasado?";
+}
+else if(input.includes("colegio")||input.includes("estudio")){
+respuesta="La presión académica puede ser fuerte. ¿Te sientes muy exigido?";
+}
+else if(input.includes("ansiedad")||input.includes("estres")){
+respuesta="Respiremos juntos: inhala 4 segundos y exhala 4. ¿Qué te preocupa?";
+}
+else{
+respuesta=aleatorio(empatia)+" "+aleatorio(preguntas);
+}
+
+if(memoriaIA.nivelTristeza>=3){
+respuesta+=" También sería bueno considerar hablar con un profesional.";
+memoriaIA.nivelTristeza=0;
+}
+
+chat.innerHTML+="<p><b>IA:</b> "+respuesta+"</p>";
+document.getElementById("entradaIA").value="";
+chat.scrollTop=chat.scrollHeight;
+}
+
+document.getElementById("entradaIA").addEventListener("keypress",function(e){
+if(e.key==="Enter"){responderIA();}
+});
 
 </script>
 
 </body>
-
 </html>
